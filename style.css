@@ -524,4 +524,14 @@ body.about-page main {
 .music-info {
     grid-template-columns: 1fr;
 }
+
+.album-details {
+    flex-direction: column;
+}
+
+#selected-album {
+    width: 100%;
+    max-width: 250px;
+    height: auto;
+}
 }
