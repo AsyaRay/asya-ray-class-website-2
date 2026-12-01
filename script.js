@@ -4,6 +4,7 @@ function myFunction(imgs) {
     var imgText = document.getElementById("imgtext");
 
     expandImg.src = imgs.src;
+    expandImg.alt = imgs.alt;
 
     imgText.innerHTML = imgs.alt;
 
@@ -36,6 +37,7 @@ function showAlbum(img) {
     const soundcloudLink = document.getElementById("soundcloud-link");
 
 selectedAlbum.src = img.src;
+selectedAlbum.alt = img.alt;
 albumTitle.textContent = img.alt;
 albumYear.textContent = img.dataset.year;
 albumGenre.textContent = "Genres: " + img.dataset.genre;
@@ -53,4 +55,19 @@ for (let i = 0; i < linkElements.length; i++) {
         linkElements[i].hidden = true;
     }
 }
+document.getElementById("album-overlay").style.display = "flex";
 }
+function closeAlbum() {
+    document.getElementById("album-overlay").style.display = "none";
+}
+document.querySelectorAll('.column img, .album-carousel img').forEach(img => {
+    img.setAttribute('tabindex', '0');
+    img.setAttribute('role', 'button');
+
+    img.addEventListener('keydown', function(event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            img.click();
+        }
+    });
+});

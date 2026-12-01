@@ -7,25 +7,34 @@
 
 @font-face {
     font-family: 'Jogrunge'; 
-    src: url('./JOGRUNGE.otf') format('opentype');
+    src: url('./jogrunge.otf') format('opentype');
     font-weight: normal;
     font-style: normal;
 }
 
 @font-face {
-    font-family: 'HelveticaNeue Light'; 
-    src: url('./HelveticaNeue Light.ttf') format('truetype');
+    font-family: 'helveticaneue Light'; 
+    src: url('./helveticaneuelight.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
 }
 
 body {
-    font-family: 'HelveticaNeue Light', sans-serif;
+    font-family: 'helveticaneue light', sans-serif;
     margin: 0;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    color: #fafafa
+    color: #dddddd;
+}
+
+:focus-visible {
+    outline: 2px solid #fafafa;
+    outline-offset: 3px;
+}
+
+.album-carousel img:focus-visible {
+    outline-color: #1b2e3a;
 }
 
 main {
@@ -33,8 +42,13 @@ main {
     display: flex;
 }
 
-h1, h2, h3 { 
-    font-family: 'Jogrunge', sans-serif;
+h1, h2 { 
+    font-family: 'jogrunge', sans-serif;
+    color: #fafafa;
+    text-transform: uppercase;
+}
+h3 { 
+    font-family: 'jogrunge', sans-serif;
     color: #fafafa;
 }
 
@@ -161,7 +175,7 @@ h1, h2, h3 {
 .tagline1 {
     text-align: center;
     font-size: 18px;
-    color: #fafafa;
+    color: #dddddd;
     font-family: 'HelveticaNeue Light', sans-serif;
     margin-top: 0;
     margin-bottom: 35px;
@@ -237,15 +251,17 @@ h1, h2, h3 {
 
 .container {
     position: relative;
-    width: 50%;
+    width: fit-content;
+    max-width: 50%;
     margin-top: 10px;
 }
 
 #expandedImg {
     display: block;
-    width: 100%;
-    height: 400px;
-    object-fit: contain;
+    width: auto;
+    height: 450px;
+    max-width: 100%;
+    object-fit: cover;
 }
 
 .row {
@@ -258,20 +274,22 @@ h1, h2, h3 {
 }
 
 #imgtext {
-    position: absolute;
-    bottom: 15px;
-    left: 15px;
     color: #fafafa;
-    font-size: 20px;
+    font-size: 14px;
+    text-align: center;
+    margin-top: 10px;
 }
 
 .closebtn {
     position: absolute;
     top: 10px;
-    right: 15px;
+    right: 10px;
     color: #fafafa;
-    font-size: 35px;
+    font-size: 25px;
+    line-height: 1;
     cursor: pointer;
+    background: none;
+    border: none;
 }
 
 .about-info {
@@ -301,10 +319,12 @@ h1, h2, h3 {
     grid-template-columns: 1fr 1fr;
     gap: 30px;
     border-bottom: 1px solid #fafafa;
+    padding-bottom: 25px;
 }
 
 .music-header {
     font-size: 40px;
+    margin-top: 10px;
     margin-bottom: 0;
 }
 
@@ -342,6 +362,41 @@ h1, h2, h3 {
     width: auto;
     padding: 10px;
     object-fit: cover;
+}
+
+.album-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: black;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.album-details {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background-color: #1b2e3a;
+    padding: 30px;
+    width: 80%;
+    max-width: 800px;
+    box-sizing: border-box;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.album-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: #fafafa;
+    font-size: 30px;
+    cursor: pointer;
 }
 
 #selected-album {
@@ -398,7 +453,6 @@ main.music-page {
     width: 100%;
     text-align: left;
     border: none;
-    outline: none;
     transition: 0.4s;
     font-family: 'HelveticaNeue Light', sans-serif;
     font-size: 16px;
